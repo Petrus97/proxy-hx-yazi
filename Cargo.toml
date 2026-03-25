@@ -1,0 +1,8 @@
+[package]
+name = "yazi-hx-bridge"
+version = "0.1.0"
+authors = ["Alessio Petruccelli <ale.petru97@gmail.com>"]
+edition = "2018"
+
+[dependencies]
+zellij-tile = "0.44.0"

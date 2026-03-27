@@ -1,5 +1,5 @@
 [package]
-name = "yazi-hx-bridge"
+name = "proxy-hx-yazi"
 version = "0.1.0"
 authors = ["Alessio Petruccelli <ale.petru97@gmail.com>"]
 edition = "2018"

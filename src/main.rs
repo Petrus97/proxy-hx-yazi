@@ -37,11 +37,10 @@ impl ZellijPlugin for State {
         eprintln!("Bridge Plugin Loaded!");
     }
 
+    // On PaneUpdate Event save the panes where Helix or Yazi are started in
+    // If already saved, ignore the event
     fn update(&mut self, event: Event) -> bool {
         let should_render = false;
-        // react to `Event`s that have been subscribed to (and the plugin has permissions for)
-        // return true if this plugin's `render` function should be called for the plugin to render
-        // itself
         match event {
             Event::PaneUpdate(pane_manifest) => {
                 // eprintln!("Received PaneUpdate event!");
@@ -91,32 +90,19 @@ impl ZellijPlugin for State {
     fn pipe(&mut self, pipe_message: PipeMessage) -> bool {
         eprintln!("PIPE RECEIVED!");
         if pipe_message.name == "proxy" {
-            // Handle payload from stdin (e.g., echo "..." | zellij pipe)
             if let Some(payload) = pipe_message.payload {
                 if payload.starts_with("reveal:") {
                     eprintln!("{}", payload);
                     if let Some(yazi_id) = self.yazi_pane_id {
                         let path = payload.trim_start_matches("reveal:").to_string();
-                        // Check if the file was open by helix
-                        // if path.starts_with("/") == false {
-                        //     if self.proj_path.is_some() {
-                        //         path.insert_str(
-                        //             0,
-                        //             self.proj_path
-                        //                 .clone()
-                        //                 .unwrap()
-                        //                 .into_os_string()
-                        //                 .into_string()
-                        //                 .unwrap()
-                        //                 .as_str(),
-                        //         );
-                        //     }
-                        // }
 
                         let pane_id = PaneId::Terminal(yazi_id);
 
                         // "g" + Space is the Change directory dialog in Yazi
                         write_chars_to_pane_id("g ", pane_id);
+                        // FIXME: This is the only workaroud I found to wait the dialog appearing
+                        // need to check if the number still makes sense when the system is under workload.
+                        // Can it be an argument for the plugin?
                         sleep(Duration::from_millis(200));
                         write_chars_to_pane_id(path.as_str(), pane_id);
                         // Send the enter key

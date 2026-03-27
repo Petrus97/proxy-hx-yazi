@@ -25,7 +25,7 @@ layout {
         pane split_direction="vertical" {
             pane name="yazi" size="20%" {
                 command "env"
-                args "YAZI_CONFIG_HOME=/Users/alepetru/rust/yazi-hx-bridge/yazi_test_config" "YAZI_LOG=debug" "yazi" "--client-id" "33" // FIXME: This is hardcoded.. Will need to change in future
+                args "YAZI_CONFIG_HOME=/Users/alepetru/rust/yazi-hx-bridge/yazi_test_config"`` "YAZI_LOG=debug" "yazi" "--client-id" "33" // FIXME: This is hardcoded.. Will need to change in future
             }
             pane name="hx" focus=true {
                 command "hx"

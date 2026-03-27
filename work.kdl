@@ -1,0 +1,60 @@
+layout {
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+        // pane name="proxy-plugin" {
+        //     plugin name="proxy" location="file:/Users/alepetru/rust/yazi-hx-bridge/target/wasm32-wasip1/debug/yazi-hx-bridge.wasm" {
+        //         permissions {
+        //             ReadApplicationState true
+        //             ReadCliPipes true
+        //             WriteToStdin true
+        //         }
+        //     }
+        // }
+        children
+        // pane size=10 command="tail" {
+        //     args "-f" "/var/folders/4h/5x8j673n1ps900qhwss7nqnh0000gn/T/zellij-501/zellij-log/zellij.log"
+        // }
+        pane size=2 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+
+    tab name="IDE" focus=true {
+        pane split_direction="vertical" {
+            pane name="yazi" size="20%" {
+                command "env"
+                args "YAZI_CONFIG_HOME=/Users/alepetru/rust/yazi-hx-bridge/yazi_test_config" "YAZI_LOG=debug" "yazi" "--client-id" "33" // FIXME: This is hardcoded.. Will need to change in future
+            }
+            pane name="hx" focus=true {
+                command "hx"
+                args "."
+            }
+        }
+    }
+    
+
+    // This section allows you to cycle through the sizes (0%, 20%, 50%)
+    swap_tiled_layout name="sidebar_sizes" {
+        tab { // 20% Sidebar (Default)
+            pane split_direction="vertical" {
+                pane size="20%"
+                pane
+            }
+        }
+        tab { // 50% Sidebar (Wide)
+            pane split_direction="vertical" {
+                pane size="50%"
+                pane
+            }
+        }
+        tab { // 0% Sidebar (Hidden)
+            pane split_direction="vertical" {
+                pane size="1%"
+                pane
+            }
+        }
+    }
+}
+

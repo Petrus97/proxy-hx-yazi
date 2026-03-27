@@ -1,0 +1,5 @@
+theme = "base16_default"
+[keys.normal.space]
+# z  = [":sh zellij pipe --name proxy -- \"reveal:%{buffer_name}\""]
+z = [":sh zellij pipe --name proxy -- \"reveal:$(realpath %{buffer_name})\""]
+

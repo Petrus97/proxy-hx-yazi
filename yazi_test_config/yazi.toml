@@ -1,0 +1,7 @@
+[mgr]
+ratio= [0, 1, 0]
+
+[opener]
+edit = [
+	{run = 'zellij pipe --name proxy -- "open:%s"', block = true}
+]
